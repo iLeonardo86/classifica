@@ -1,0 +1,259 @@
+ <!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>POLISPORTIVA MELITESE</title>
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --muted:#94a3b8;
+      --accent:#06b6d4;
+      --accent-2:#60a5fa;
+      --gold:#f59e0b;
+      --silver:#94a3b8;
+      --bronze:#f97316;
+      --glass: rgba(255,255,255,0.03);
+      color-scheme: dark;
+      color:white;
+    }
+    html,body{height:100%;margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial; background:lightblue(180deg,var(--bg),#071127 120%);}
+    .wrap{max-width:980px;margin:32px auto;padding:24px;background:var(--card);border-radius:12px;box-shadow:0 8px 30px rgba(2,6,23,0.6);}
+    header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+    header h1{font-size:20px;margin:0}
+    header p{color:var(--muted);margin:0;font-size:13px}
+    table{width:100%;border-collapse:collapse;font-size:14px}
+    thead th{background:linear-gradient(90deg, rgba(255,255,255,0.03), transparent);text-align:left;padding:10px 12px;font-weight:600;color:var(--muted);position:sticky;top:0}
+    tbody td{padding:12px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);border-bottom:1px solid rgba(255,255,255,0.03)}
+    tbody tr:hover td{background:var(--glass)}
+    .pos{width:48px;font-weight:700}
+    .team{min-width:220px}
+    .points{width:84px;text-align:right;font-weight:700}
+    .small{color:var(--muted);font-size:12px}
+    .top1{background:linear-gradient(90deg, rgba(245,158,11,0.12), transparent)}
+    .top2{background:linear-gradient(90deg, rgba(148,163,184,0.08), transparent)}
+    .top3{background:linear-gradient(90deg, rgba(249,115,22,0.08), transparent)}
+    .controls{display:flex;gap:8px;align-items:center}
+    button{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:8px 10px;border-radius:8px;color:var(--muted);cursor:pointer}
+    button.primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));border:0;color:#032; font-weight:700}
+    .note{margin-top:12px;color:var(--muted);font-size:13px}
+    @media (max-width:640px){.team{min-width:140px}table{font-size:13px}}
+    .sortable{cursor:pointer}
+    .right{text-align:right}
+    /* small helper to make cells editable look nicer */
+    td[contenteditable]{outline:0;border-radius:4px;padding:10px}
+    td[contenteditable]:focus{background:rgba(255,255,255,0.02)}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>CLASSIFICA OVER 40 - 2025/2026</h1>
+        <p>Campionato U.N.V.S. Campano</p>
+      </div>
+    <div class="controls">
+        <button id="sortPts" class="primary">Aggiorna classifica</button>
+        <button id="reset">Ripristina dati</button>
+    </div>
+    </header>
+
+    <table id="tbl">
+      <thead>
+        <tr>
+          <th class="pos">#</th>
+          <th class="team">Squadra</th>
+          <th class="sortable">P</th>
+          <th class="small">G</th>
+          <th class="small">V</th>
+          <th class="small">N</th>
+          <th class="small">P</th>
+          <th class="small">GF</th>
+          <th class="small">GS</th>
+          <th class="small">DR</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- 10 squadre di esempio -->
+        <tr data-team="A">
+          <td class="pos">1</td>
+          <td class="team" contenteditable>ALTA IRPINIA OVER40 </td>
+          <td class="points" contenteditable>0</td>
+          <td contenteditable>0</td>
+          <td contenteditable>0</td>
+          <td contenteditable>0</td>
+          <td contenteditable>0</td>
+          <td contenteditable>0</td>
+          <td contenteditable>0</td>
+          <td contenteditable>0</td>
+        </tr>
+        <tr data-team="B">
+          <td class="pos">2</td>
+          <td class="team" contenteditable>AQUILONIA</td>
+          <td class="points" contenteditable>0</td>
+          <td contenteditable>0</td>
+          <td contenteditable>0</td>
+          <td contenteditable>0</td>
+          <td contenteditable>0</td>
+          <td contenteditable>0</td>
+          <td contenteditable>0</td>
+          <td contenteditable>0</td>
+        </tr>
+        <tr data-team="C">
+          <td class="pos">3</td>
+          <td class="team" contenteditable>BARONIA</td>
+          <td class="points" contenteditable>0</td>
+          <td contenteditable>0</td>
+          <td contenteditable>0</td>
+          <td contenteditable>0</td>
+          <td contenteditable>0</td>
+          <td contenteditable>0</td>
+          <td contenteditable>0</td>
+          <td contenteditable>0</td>
+        </tr>
+        <tr data-team="D">
+          <td class="pos">4</td>
+          <td class="team" contenteditable>CASTELVETERE s.C.</td>
+          <td class="points" contenteditable>0</td>
+          <td contenteditable>0</td>
+          <td contenteditable>0</td>
+          <td contenteditable>0</td>
+          <td contenteditable>0</td>
+          <td contenteditable>0</td>
+          <td contenteditable>0</td>
+          <td contenteditable>0</td>
+        </tr>
+        <tr data-team="E">
+          <td class="pos">5</td>
+          <td class="team" contenteditable>GROTTAMINARDA</td>
+          <td class="points" contenteditable>0</td>
+          <td contenteditable>0</td>
+          <td contenteditable>0</td>
+          <td contenteditable>0</td>
+          <td contenteditable>0</td>
+          <td contenteditable>0</td>
+          <td contenteditable>0</td>
+          <td contenteditable>0</td>
+        </tr>
+        <tr data-team="F">
+          <td class="pos">6</td>
+          <td class="team" contenteditable>SELLA COMPSA </td>
+          <td class="points" contenteditable>0</td>
+          <td contenteditable>0</td>
+          <td contenteditable>0</td>
+          <td contenteditable>0</td>
+          <td contenteditable>0</td>
+          <td contenteditable>0</td>
+          <td contenteditable>0</td>
+          <td contenteditable>0</td>
+        </tr>
+        <tr data-team="G">
+          <td class="pos">7</td>
+          <td class="team" contenteditable>MELITO IRPINO </td>
+          <td class="points" contenteditable>0</td>
+          <td contenteditable>0</td>
+          <td contenteditable>0</td>
+          <td contenteditable>0</td>
+          <td contenteditable>0</td>
+          <td contenteditable>0</td>
+          <td contenteditable>0</td>
+          <td contenteditable>0</td>
+        </tr>
+        <tr data-team="H">
+          <td class="pos">8</td>
+          <td class="team" contenteditable>MONTELLA</td>
+          <td class="points" contenteditable>0</td>
+          <td contenteditable>0</td>
+          <td contenteditable>0</td>
+          <td contenteditable>0</td>
+          <td contenteditable>0</td>
+          <td contenteditable>0</td>
+          <td contenteditable>0</td>
+          <td contenteditable>0</td>
+        </tr>
+        <tr data-team="I">
+          <td class="pos">9</td>
+          <td class="team" contenteditable>MONTEMILETTO</td>
+          <td class="points" contenteditable>0</td>
+          <td contenteditable>0</td>
+          <td contenteditable>0</td>
+          <td contenteditable>0</td>
+          <td contenteditable>0</td>
+          <td contenteditable>0</td>
+          <td contenteditable>0</td>
+          <td contenteditable>0</td>
+        </tr>
+        <tr data-team="J">
+          <td class="pos">10</td>
+          <td class="team" contenteditable>NUSCO</td>
+          <td class="points" contenteditable>0</td>
+          <td contenteditable>0</td>
+          <td contenteditable>0</td>
+          <td contenteditable>0</td>
+          <td contenteditable>0</td>
+          <td contenteditable>0</td>
+          <td contenteditable>0</td>
+          <td contenteditable>0</td>
+  <script>
+    const tbl = document.getElementById('tbl').querySelector('tbody');
+    const original = Array.from(tbl.rows).map(r=>r.innerHTML);
+
+    function computeDR(row){
+      const gf = Number(row.cells[7].innerText) || 0;
+      const gs = Number(row.cells[8].innerText) || 0;
+      return gf - gs;
+    }
+
+    function sortTable(){
+      const rows = Array.from(tbl.rows);
+      // parse points, dr, gf
+      rows.sort((a,b)=>{
+        const pa = Number(a.querySelector('.points').innerText) || 0;
+        const pb = Number(b.querySelector('.points').innerText) || 0;
+        if(pb !== pa) return pb - pa; // punti desc
+        const dra = computeDR(a);
+        const drb = computeDR(b);
+        if(drb !== dra) return drb - dra; // dr desc
+        const gfa = Number(a.cells[7].innerText) || 0;
+        const gfb = Number(b.cells[7].innerText) || 0;
+        return gfb - gfa; // gf desc
+      });
+
+      // reattach
+      rows.forEach((r,i)=>{
+        // update pos cell
+        r.cells[0].innerText = i+1;
+        // clear top classes
+        r.classList.remove('top1','top2','top3');
+        if(i===0) r.classList.add('top1');
+        if(i===1) r.classList.add('top2');
+        if(i===2) r.classList.add('top3');
+        tbl.appendChild(r);
+      });
+    }
+
+    document.getElementById('sortPts').addEventListener('click',()=>{
+      sortTable();
+    });
+
+    document.getElementById('reset').addEventListener('click',()=>{
+      // restore original rows content
+      const rows = Array.from(tbl.rows);
+      rows.forEach((r,i)=> r.innerHTML = original[i]);
+      // ensure pos and classes reset
+      Array.from(tbl.rows).forEach((r,i)=>{ r.cells[0].innerText = i+1; r.classList.remove('top1','top2','top3'); if(i===0) r.classList.add('top1'); if(i===1) r.classList.add('top2'); if(i===2) r.classList.add('top3'); });
+    });
+
+    // initial highlight top3
+    sortTable();
+
+    // allow pressing Enter in contenteditable to blur (avoid new lines)
+    tbl.addEventListener('keydown', (e) => {
+      if(e.target.isContentEditable && e.key === 'Enter'){
+        e.preventDefault(); e.target.blur();
+      }
+    });
+  </script>
+</body>
+</html>
